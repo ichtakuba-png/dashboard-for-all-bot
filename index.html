@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GKIET • Discord Control Center PRO</title>
+
+<style>
+:root{
+  --bg:#070910;
+  --panel:#0d111b;
+  --panel2:#111827;
+  --line:#202a3d;
+  --text:#f5f7ff;
+  --muted:#8792a7;
+  --accent:#5865f2;
+  --green:#35d07f;
+  --red:#ed4245;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 20% 0%,#18204a 0,transparent 32%),
+    radial-gradient(circle at 100% 20%,#15263a 0,transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Arial,sans-serif;
+  min-height:100vh;
+}
+
+button,input,textarea,select{font:inherit}
+
+button{cursor:pointer}
+
+.app{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:260px;
+  position:fixed;
+  inset:0 auto 0 0;
+  background:rgba(9,12,20,.94);
+  border-right:1px solid var(--line);
+  padding:20px 14px;
+  backdrop-filter:blur(20px);
+  z-index:20;
+}
+
+.brand{
+  padding:12px;
+  margin-bottom:20px;
+  font-weight:900;
+  font-size:20px;
+}
+
+.brand span{
+  color:#7289da;
+}
+
+.nav{
+  display:grid;
+  gap:7px;
+}
+
+.nav button{
+  border:0;
+  color:var(--muted);
+  background:transparent;
+  text-align:left;
+  padding:13px 14px;
+  border-radius:12px;
+  transition:.2s;
+}
+
+.nav button:hover,
+.nav button.active{
+  background:#171e2e;
+  color:white;
+}
+
+/* MAIN */
+
+.main{
+  margin-left:260px;
+  width:calc(100% - 260px);
+  padding:25px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.title h1{
+  margin:0;
+  font-size:28px;
+}
+
+.title p{
+  margin:5px 0 0;
+  color:var(--muted);
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 15px;
+  border:1px solid var(--line);
+  background:#101722;
+  border-radius:30px;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#777;
+}
+
+.dot.online{
+  background:var(--green);
+  box-shadow:0 0 15px var(--green);
+}
+
+/* CARDS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.card{
+  background:linear-gradient(145deg,#111827,#0c111a);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:19px;
+}
+
+.card small{
+  color:var(--muted);
+}
+
+.value{
+  margin-top:8px;
+  font-size:27px;
+  font-weight:900;
+}
+
+/* PANELS */
+
+.panel{
+  background:rgba(13,18,28,.92);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:18px;
+}
+
+.panel h2{
+  margin:0 0 15px;
+  font-size:17px;
+}
+
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+input,select,textarea{
+  width:100%;
+  border:1px solid #29354b;
+  background:#080c13;
+  color:white;
+  padding:13px;
+  border-radius:11px;
+  outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:var(--accent);
+}
+
+button.action{
+  border:0;
+  border-radius:11px;
+  padding:13px 16px;
+  color:white;
+  background:#182235;
+  font-weight:800;
+}
+
+button.primary{
+  background:var(--accent);
+}
+
+button.danger{
+  background:#5b1d25;
+}
+
+button.action:hover{
+  filter:brightness(1.15);
+}
+
+/* CHAT */
+
+.chat{
+  height:500px;
+  display:flex;
+  flex-direction:column;
+  background:#080c13;
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.chat-head{
+  padding:15px;
+  border-bottom:1px solid var(--line);
+  background:#0e1420;
+}
+
+.chat-title{
+  font-weight:800;
+}
+
+.chat-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:3px;
+}
+
+.messages{
+  flex:1;
+  overflow:auto;
+  padding:18px;
+}
+
+.msg{
+  display:flex;
+  gap:11px;
+  margin-bottom:17px;
+}
+
+.avatar{
+  width:38px;
+  height:38px;
+  min-width:38px;
+  border-radius:50%;
+  background:#5865f2;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+}
+
+.msg-body{
+  min-width:0;
+}
+
+.msg-name{
+  font-weight:800;
+  margin-bottom:4px;
+}
+
+.msg-text{
+  color:#dce2ee;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+.me .avatar{
+  background:#29354b;
+}
+
+.chat-input{
+  display:flex;
+  gap:9px;
+  padding:12px;
+  border-top:1px solid var(--line);
+  background:#0d121c;
+}
+
+.chat-input textarea{
+  min-height:48px;
+  max-height:130px;
+  resize:none;
+}
+
+/* CONSOLE */
+
+.console{
+  background:#05070b;
+  border:1px solid #1d2636;
+  border-radius:12px;
+  min-height:150px;
+  max-height:250px;
+  overflow:auto;
+  padding:14px;
+  font:12px/1.7 monospace;
+  color:#aeb8c9;
+}
+
+/* LOGIN */
+
+.login{
+  max-width:650px;
+  margin:70px auto;
+}
+
+.login h1{
+  margin-top:0;
+}
+
+.warning{
+  margin-top:12px;
+  padding:12px;
+  border:1px solid #5b481d;
+  background:#21190b;
+  color:#e6cf91;
+  border-radius:10px;
+  font-size:13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+  .sidebar{
+    width:72px;
+    padding:14px 8px;
+  }
+
+  .brand{
+    text-align:center;
+    font-size:0;
+  }
+
+  .brand span{
+    font-size:20px;
+  }
+
+  .nav button{
+    font-size:0;
+    text-align:center;
+  }
+
+  .nav button:first-letter{
+    font-size:19px;
+  }
+
+  .main{
+    margin-left:72px;
+    width:calc(100% - 72px);
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+
+  .main{
+    padding:14px;
+  }
+
+  .top{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .stats,
+  .row{
+    grid-template-columns:1fr;
+  }
+
+  .chat{
+    height:60vh;
+  }
+
+  .title h1{
+    font-size:23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="login" class="login panel">
+
+  <div class="brand">
+    GKIET <span>DISCORD CONTROL</span>
+  </div>
+
+  <h1>🤖 Connect your Bot</h1>
+
+  <p style="color:var(--muted)">
+    Nhập token khi chạy để kiểm tra bot thông qua Discord API.
+  </p>
+
+  <input
+    id="token"
+    type="password"
+    autocomplete="off"
+    placeholder="Bot Token"
+  >
+
+  <button
+    class="action primary"
+    style="width:100%;margin-top:10px"
+    onclick="connect()"
+  >
+    ⚡ CONNECT BOT
+  </button>
+
+  <div class="warning">
+    🔐 Token chỉ được giữ trong RAM của trang.
+    Không lưu localStorage và không ghi vào GitHub.
+  </div>
+
+</div>
+
+
+<div id="app" class="app" style="display:none">
+
+<aside class="sidebar">
+
+  <div class="brand">
+    GKIET <span>CONTROL</span>
+  </div>
+
+  <div class="nav">
+    <button class="active">🏠 Dashboard</button>
+    <button>🤖 Bot</button>
+    <button>💬 Chat</button>
+    <button>🏠 Servers</button>
+    <button>🛡️ Moderation</button>
+    <button>📜 Logs</button>
+    <button onclick="disconnect()">🔒 Logout</button>
+  </div>
+
+</aside>
+
+
+<main class="main">
+
+  <div class="top">
+
+    <div class="title">
+      <h1>Discord Control Center</h1>
+      <p id="botSubtitle">Bot Dashboard</p>
+    </div>
+
+    <div class="status">
+      <span id="dot" class="dot online"></span>
+      <span id="state">ONLINE</span>
+    </div>
+
+  </div>
+
+
+  <div class="stats">
+
+    <div class="card">
+      <small>BOT</small>
+      <div class="value" id="botName">—</div>
+    </div>
+
+    <div class="card">
+      <small>BOT ID</small>
+      <div class="value" id="botId">—</div>
+    </div>
+
+    <div class="card">
+      <small>SERVERS</small>
+      <div class="value" id="serverCount">—</div>
+    </div>
+
+    <div class="card">
+      <small>API</small>
+      <div class="value" id="api">ONLINE</div>
+    </div>
+
+  </div>
+
+
+  <!-- SERVER / CHANNEL -->
+
+  <section class="panel">
+
+    <h2>🏠 Discord Connection</h2>
+
+    <div class="row">
+
+      <select id="guildSelect" onchange="loadChannels()">
+        <option value="">Chọn server...</option>
+      </select>
+
+      <select id="channelSelect">
+        <option value="">Chọn channel...</option>
+      </select>
+
+    </div>
+
+  </section>
+
+
+  <!-- CHAT -->
+
+  <section class="panel">
+
+    <h2>💬 Bot Chat</h2>
+
+    <div class="chat">
+
+      <div class="chat-head">
+        <div class="chat-title" id="chatChannel">
+          Chưa chọn channel
+        </div>
+        <div class="chat-sub">
+          Tin nhắn sẽ được gửi thông qua Discord API
+        </div>
+      </div>
+
+      <div class="messages" id="messages">
+
+        <div class="msg">
+
+          <div class="avatar">🤖</div>
+
+          <div class="msg-body">
+
+            <div class="msg-name">
+              Discord Control
+            </div>
+
+            <div class="msg-text">
+              Kết nối bot rồi chọn Server và Text Channel để gửi tin nhắn.
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="chat-input">
+
+        <textarea
+          id="chatInput"
+          placeholder="Nhập tin nhắn..."
+          onkeydown="chatKey(event)"
+        ></textarea>
+
+        <button
+          class="action primary"
+          onclick="sendMessage()"
+        >
+          ➤
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MODERATION -->
+
+  <section class="panel">
+
+    <h2>🛡️ Moderation</h2>
+
+    <div class="row">
+
+      <input
+        id="modGuild"
+        placeholder="Server ID"
+      >
+
+      <input
+        id="userId"
+        placeholder="User ID"
+      >
+
+    </div>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:10px
+    ">
+
+      <button class="action" onclick="timeoutUser()">
+        🔇 Timeout
+      </button>
+
+      <button class="action" onclick="kickUser()">
+        👢 Kick
+      </button>
+
+      <button class="action danger" onclick="banUser()">
+        🚫 Ban
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONSOLE -->
+
+  <section class="panel">
+
+    <h2>📜 Console</h2>
+
+    <div id="console" class="console">
+[SYSTEM] Dashboard initialized.
+    </div>
+
+  </section>
+
+</main>
+
+</div>
+
+
+<script>
+
+/*
+====================================================
+ GKIET DISCORD CONTROL CENTER
+====================================================
+
+API:
+Discord API v10
+
+TOKEN:
+Không lưu localStorage.
+Không lưu sessionStorage.
+Không ghi vào GitHub.
+
+====================================================
+*/
+
+const API="https://discord.com/api/v10";
+
+let token="";
+
+let me=null;
+
+
+/* LOGGER */
+
+function log(text){
+
+  const box=document.getElementById("console");
+
+  const time=new Date().toLocaleTimeString();
+
+  box.textContent+=
+    "\\n["+time+"] "+text;
+
+  box.scrollTop=box.scrollHeight;
+}
+
+
+/* DISCORD REQUEST */
+
+async function discord(path,options={}){
+
+  if(!token)
+    throw new Error("Bot chưa kết nối.");
+
+  const response=await fetch(API+path,{
+
+    ...options,
+
+    headers:{
+      "Authorization":"Bot "+token,
+      ...(options.headers||{})
+    }
+
+  });
+
+  const text=await response.text();
+
+  let data;
+
+  try{
+    data=JSON.parse(text);
+  }catch{
+    data={message:text};
+  }
+
+  if(!response.ok){
+
+    throw new Error(
+      data.message ||
+      ("HTTP "+response.status)
+    );
+
+  }
+
+  return data;
+}
+
+
+/* CONNECT */
+
+async function connect(){
+
+  const value=
+    document.getElementById("token").value.trim();
+
+  if(!value){
+
+    alert("Nhập Bot Token.");
+
+    return;
+  }
+
+  token=value;
+
+  try{
+
+    log("Connecting Discord API...");
+
+    me=await discord("/users/@me");
+
+    document.getElementById("botName").textContent=
+      me.username;
+
+    document.getElementById("botId").textContent=
+      me.id;
+
+    document.getElementById("botSubtitle").textContent=
+      "Connected as "+me.username;
+
+    document.getElementById("login").style.display="none";
+
+    document.getElementById("app").style.display="flex";
+
+    document.getElementById("state").textContent=
+      "ONLINE";
+
+    document.getElementById("api").textContent=
+      "ONLINE";
+
+    document.getElementById("dot")
+      .classList.add("online");
+
+    log("✅ Connected: "+me.username);
+
+    await loadGuilds();
+
+  }catch(error){
+
+    token="";
+
+    log("❌ "+error.message);
+
+    alert(
+      "Không thể kết nối:\\n"+
+      error.message
+    );
+
+  }
+
+}
+
+
+/* LOAD SERVERS */
+
+async function loadGuilds(){
+
+  const select=
+    document.getElementById("guildSelect");
+
+  try{
+
+    const guilds=
+      await discord("/users/@me/guilds");
+
+    select.innerHTML=
+      '<option value="">Chọn server...</option>';
+
+    guilds.forEach(g=>{
+
+      const option=
+        document.createElement("option");
+
+      option.value=g.id;
+
+      option.textContent=
+        g.name+" • "+g.id;
+
+      select.appendChild(option);
+
+    });
+
+    document.getElementById("serverCount")
+      .textContent=guilds.length;
+
+    log(
+      "🏠 Loaded "+
+      guilds.length+
+      " servers."
+    );
+
+  }catch(error){
+
+    log(
+      "❌ Server load: "+
+      error.message
+    );
+
+  }
+
+}
+
+
+/* LOAD CHANNELS */
+
+async function loadChannels(){
+
+  const guildId=
+    document.getElementById("guildSelect").value;
+
+  const select=
+    document.getElementById("channelSelect");
+
+  select.innerHTML=
+    '<option value="">Đang tải...</option>';
+
+  if(!guildId){
+
+    select.innerHTML=
+      '<option value="">Chọn channel...</option>';
+
+    return;
+  }
+
+  try{
+
+    /*
+      Discord API không cho lấy toàn bộ
+      guild channel bằng endpoint client-side
+      trong mọi trường hợp do CORS/permissions.
+
+      Endpoint này được gọi khi môi trường
+      cho phép request.
+    */
+
+    const channels=
+      await discord(
+        "/guilds/"+guildId+"/channels"
+      );
+
+    select.innerHTML=
+      '<option value="">Chọn channel...</option>';
+
+    channels
+      .filter(c =>
+        c.type===0 ||
+        c.type===5
+      )
+      .forEach(c=>{
+
+        const option=
+          document.createElement("option");
+
+        option.value=c.id;
+
+        option.textContent=
+          "# "+c.name;
+
+        select.appendChild(option);
+
+      });
+
+    log("💬 Channels loaded.");
+
+  }catch(error){
+
+    select.innerHTML=
+      '<option value="">Không tải được channel</option>';
+
+    log(
+      "❌ Channel load: "+
+      error.message
+    );
+
+  }
+
+}
+
+
+/* SEND MESSAGE */
+
+async function sendMessage(){
+
+  const channel=
+    document.getElementById("channelSelect").value;
+
+  const input=
+    document.getElementById("chatInput");
+
+  const content=
+    input.value.trim();
+
+  if(!channel){
+
+    alert("Chọn Text Channel.");
+
+    return;
+  }
+
+  if(!content)
+    return;
+
+  if(content.length>2000){
+
+    alert("Discord giới hạn 2000 ký tự.");
+
+    return;
+  }
+
+  try{
+
+    await discord(
+      "/channels/"+channel+"/messages",
+      {
+        method:"POST",
+
+        body:JSON.stringify({
+          content:content
+        }),
+
+        headers:{
+          "Content-Type":
+            "application/json"
+        }
+      }
+    );
+
+    addMessage(
+      "Bạn",
+      content,
+      true
+    );
+
+    input.value="";
+
+    log("📤 Message sent.");
+
+  }catch(error){
+
+    log(
+      "❌ Send message: "+
+      error.message
+    );
+
+    alert(error.message);
+
+  }
+
+}
+
+
+/* DISPLAY MESSAGE */
+
+function addMessage(name,text,isMe=false){
+
+  const box=
+    document.getElementById("messages");
+
+  const msg=
+    document.createElement("div");
+
+  msg.className=
+    "msg "+(isMe?"me":"");
+
+  msg.innerHTML=`
+
+    <div class="avatar">
+      ${isMe?"👤":"🤖"}
+    </div>
+
+    <div class="msg-body">
+
+      <div class="msg-name">
+        ${escapeHtml(name)}
+      </div>
+
+      <div class="msg-text">
+        ${escapeHtml(text)}
+      </div>
+
+    </div>
+  `;
+
+  box.appendChild(msg);
+
+  box.scrollTop=box.scrollHeight;
+}
+
+
+/* KEYBOARD */
+
+function chatKey(event){
+
+  if(
+    event.key==="Enter" &&
+    !event.shiftKey
+  ){
+
+    event.preventDefault();
+
+    sendMessage();
+
+  }
+
+}
+
+
+/* MODERATION */
+
+async function timeoutUser(){
+
+  const guild=
+    document.getElementById("modGuild").value.trim();
+
+  const user=
+    document.getElementById("userId").value.trim();
+
+  if(!guild||!user){
+
+    alert("Nhập Server ID và User ID.");
+
+    return;
+  }
+
+  try{
+
+    const until=
+      new Date(
+        Date.now()+10*60*1000
+      ).toISOString();
+
+    await discord(
+      "/guilds/"+guild+
+      "/members/"+user,
+      {
+        method:"PATCH",
+        body:JSON.stringify({
+          communication_disabled_until:until
+        }),
+        headers:{
+          "Content-Type":
+            "application/json"
+        }
+      }
+    );
+
+    log("🔇 Timeout thành công.");
+
+  }catch(error){
+
+    log(
+      "❌ Timeout: "+
+      error.message
+    );
+
+  }
+
+}
+
+
+async function kickUser(){
+
+  const guild=
+    document.getElementById("modGuild").value.trim();
+
+  const user=
+    document.getElementById("userId").value.trim();
+
+  if(!guild||!user){
+
+    alert("Nhập Server ID và User ID.");
+
+    return;
+  }
+
+  try{
+
+    await discord(
+      "/guilds/"+guild+
+      "/members/"+user,
+      {
+        method:"DELETE"
+      }
+    );
+
+    log("👢 Kick thành công.");
+
+  }catch(error){
+
+    log(
+      "❌ Kick: "+
+      error.message
+    );
+
+  }
+
+}
+
+
+async function banUser(){
+
+  const guild=
+    document.getElementById("modGuild").value.trim();
+
+  const user=
+    document.getElementById("userId").value.trim();
+
+  if(!guild||!user){
+
+    alert("Nhập Server ID và User ID.");
+
+    return;
+  }
+
+  if(!confirm(
+    "Xác nhận ban User này?"
+  ))
+    return;
+
+  try{
+
+    await discord(
+      "/guilds/"+guild+
+      "/bans/"+user,
+      {
+        method:"PUT",
+
+        body:JSON.stringify({
+          delete_message_seconds:0
+        }),
+
+        headers:{
+          "Content-Type":
+            "application/json"
+        }
+      }
+    );
+
+    log("🚫 Ban thành công.");
+
+  }catch(error){
+
+    log(
+      "❌ Ban: "+
+      error.message
+    );
+
+  }
+
+}
+
+
+/* ESCAPE HTML */
+
+function escapeHtml(text){
+
+  return String(text)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+/* LOGOUT */
+
+function disconnect(){
+
+  token="";
+
+  me=null;
+
+  document.getElementById("token").value="";
+
+  document.getElementById("app").style.display="none";
+
+  document.getElementById("login").style.display="block";
+
+  document.getElementById("state").textContent=
+    "OFFLINE";
+
+  document.getElementById("api").textContent=
+    "—";
+
+  document.getElementById("dot")
+    .classList.remove("online");
+
+  log("🔒 Disconnected.");
+
+}
+
+</script>
+
+</body>
+      </html>
